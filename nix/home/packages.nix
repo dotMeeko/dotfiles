@@ -16,6 +16,12 @@
     # tree-sitter CLI. Without these, highlighting silently stays off.
     pkgs.gcc
     pkgs.tree-sitter
+    # GNU make. gcc above does NOT bring it in — nixpkgs keeps the compiler and
+    # the build tooling as separate packages, so `make` was absent from PATH while
+    # cc was there. Needed by anything that builds from source outside Nix. Only
+    # named for this OS: macOS ships it with the Xcode command line tools, and the
+    # Windows set has no equivalent toolchain at all.
+    pkgs.gnumake
     # Pickers and the grep/files sources behind <leader><space> and <leader>sg.
     pkgs.ripgrep
     pkgs.fd
