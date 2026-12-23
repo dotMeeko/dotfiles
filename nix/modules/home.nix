@@ -19,6 +19,32 @@
     home.homeDirectory = "/home/${config.my.username}";
     home.stateVersion = "26.05";
 
+    # Standard XDG user directories. Nothing had ever created them on this
+    # machine: xdg-user-dirs was not installed and HM's xdg.userDirs defaults to
+    # off, so ~/.config/user-dirs.dirs never existed and neither did ~/Pictures —
+    # which is exactly where linux/niri/config.kdl sends screenshots.
+    #
+    # createDirectories is its own mkEnableOption defaulting to false. Without it
+    # this module writes the file and leaves every directory missing, which is
+    # the half-fix that looks like it worked.
+    #
+    # setSessionVariables stays at its default — false at stateVersion 26.05.
+    # HM's own guidance is that applications read user-dirs.dirs or call
+    # xdg-user-dir instead of $XDG_PICTURES_DIR, and the GTK/Qt stack and niri
+    # both do. Flip it only for a script that insists on the env vars.
+    #
+    # The module also writes ~/.config/user-dirs.conf with `enabled=False`, which
+    # keeps xdg-user-dirs-update from rewriting user-dirs.dirs — a store symlink
+    # it could not write anyway.
+    xdg.userDirs = {
+      enable = true;
+      createDirectories = true;
+
+      # ~/Code is the projects directory here; the default would create a second,
+      # unused one at ~/Projects.
+      projects = "/home/${config.my.username}/Code";
+    };
+
     # config.kdl is hand-owned (dotter symlinks it, see linux/niri/ in the repo).
     # HM must not link it, or activation dies at checkLinkTargets and the whole
     # HM file layer silently stops applying.
