@@ -20,14 +20,23 @@ brew "starship"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "zsh-completions"
-# NOT here: fzf-tab. The NixOS set has it as pkgs.zsh-fzf-tab; whether Homebrew
-# carries an equivalent formula was not verified, so rather than guess an id that
-# breaks `brew bundle`, Tab stays stock zsh on macOS. Check `brew info
-# zsh-fzf-tab` on a Mac and add it here if it exists.
+# fzf-tab — the formula is "fzf-tab", NOT "zsh-fzf-tab" like the nixpkgs
+# attribute (checked against formulae.brew.sh: zsh-fzf-tab is a 404). Same
+# upstream version as NixOS carries, 1.3.0, and not keg-only, so it links into
+# $HOMEBREW_PREFIX/share/fzf-tab — which is one of the share roots shared/zshrc
+# searches. Its caveats point at fzf-tab.zsh rather than the fzf-tab.plugin.zsh
+# nixpkgs ships; the zshrc accepts either name for that reason.
+brew "fzf-tab"
 
 # Apps
 cask "firefox"
 cask "ghostty"
+
+# Nerd Font glyphs for the starship prompt — the same symbols-only font the NixOS
+# side installs, so macOS keeps the terminal's own text font and takes only the
+# icons from here. In homebrew/cask proper: the separate homebrew/cask-fonts tap
+# was merged in and no longer needs tapping.
+cask "font-symbols-only-nerd-font"
 
 # Zed — GUI editor, same as on the other two OSes. Cask token is "zed"; the
 # separate "zed@preview" cask is the preview channel, not wanted here.

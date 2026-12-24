@@ -24,6 +24,14 @@ $packages = @(
     # Windows too, not in AppData). Id checked against winget-pkgs: the publisher
     # folder is Starship, so the id doubles the word.
     'Starship.Starship',
+    # Nerd Font for starship's glyphs. This is a PATCHED full font, unlike the
+    # symbols-only font the NixOS side installs as a fontconfig fallback — winget
+    # has no symbols-only package at all (checked: no NerdFonts or ryanoasis
+    # publisher, and DEVCOM carries only this one), and Windows has no equivalent
+    # fallback mechanism either way. Consequence: it has to be SELECTED as the
+    # terminal font by hand (Windows Terminal -> Settings -> Appearance ->
+    # "JetBrainsMono Nerd Font"), otherwise the prompt shows boxes.
+    'DEVCOM.JetBrainsMonoNerdFont',
     'jqlang.jq',
     'Python.Python.3.13',
     'Microsoft.PowerShell',         # PowerShell 7; Windows ships 5.1, the profile targets 7

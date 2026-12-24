@@ -102,7 +102,11 @@ zstyle ':completion:*:descriptions' format '[%d]'
 # syntax-highlighting), so that it is the last one to bind ^I — upstream is
 # explicit about this and the symptom of getting it wrong is Tab doing nothing
 # special.
-_shell_source_first fzf-tab/fzf-tab.plugin.zsh zsh/plugins/fzf-tab/fzf-tab.plugin.zsh
+# Two file names on purpose: nixpkgs ships fzf-tab.plugin.zsh, Homebrew's formula
+# points at fzf-tab.zsh. The .plugin.zsh is a three-line wrapper that sources
+# fzf-tab.zsh from its own directory, so either entry point works.
+_shell_source_first fzf-tab/fzf-tab.plugin.zsh fzf-tab/fzf-tab.zsh \
+  zsh/plugins/fzf-tab/fzf-tab.plugin.zsh
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -1 --color=always "$realpath" 2>/dev/null'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls -1 --color=always "$realpath" 2>/dev/null'

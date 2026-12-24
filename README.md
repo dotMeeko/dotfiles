@@ -104,6 +104,12 @@ the pinned inputs; the rebuild picks them up.
   the default list covers `/share/zsh` but not `/share/zsh-syntax-highlighting`
   or `/share/fzf-tab` — without the entries those two plugins are installed but
   unreachable, and zsh starts fine while quietly missing half its features.
+- **Nerd Font glyphs differ per OS, on purpose.** Linux and macOS install the
+  symbols-only font (`nerd-fonts.symbols-only` / `font-symbols-only-nerd-font`),
+  which is picked up as a fallback and leaves the terminal's text font alone.
+  winget has no symbols-only package, so Windows gets the patched
+  `DEVCOM.JetBrainsMonoNerdFont` instead — and it has to be selected as the
+  terminal font by hand, or the prompt shows boxes.
 - Disk layout: **Btrfs** (subvolumes `@` `@home` `@nix` `@snapshots` `@log`),
   optionally wrapped in **LUKS** — the installer asks; encryption costs a separate
   disk password at every boot.
