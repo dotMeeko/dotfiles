@@ -26,6 +26,15 @@ default_target_type = "symbolic"
 
 [shared.files]
 "shared/bashrc" = "~/.bashrc"
+# zsh is the login shell (nix/modules/base.nix sets it on Linux; macOS already
+# defaults to zsh). bash above stays as the fallback shell, not as a second
+# configured one.
+"shared/zshrc" = "~/.zshrc"
+# The half both shells share — aliases, EDITOR, PATH. Sourced by each rc above
+# rather than duplicated, which is how they stay in step.
+"shared/shellrc" = "~/.config/shellrc"
+# starship's prompt config, read by zsh, bash AND the Windows PowerShell profile.
+"shared/starship.toml" = "~/.config/starship.toml"
 # Neovim (LazyVim). Mapped as a DIRECTORY: dotter expands it and symlinks every
 # file inside separately, so ~/.config/nvim is a real directory holding symlinks
 # into the repo. Consequence worth knowing: files Neovim creates there itself are

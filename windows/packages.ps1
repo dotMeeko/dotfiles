@@ -19,6 +19,11 @@ $packages = @(
     'BurntSushi.ripgrep.MSVC',
     'sharkdp.fd',
     'junegunn.fzf',
+    # starship — the prompt, same one zsh and bash get on the other two OSes, and
+    # it reads the same ~/.config/starship.toml here (starship looks there on
+    # Windows too, not in AppData). Id checked against winget-pkgs: the publisher
+    # folder is Starship, so the id doubles the word.
+    'Starship.Starship',
     'jqlang.jq',
     'Python.Python.3.13',
     'Microsoft.PowerShell',         # PowerShell 7; Windows ships 5.1, the profile targets 7

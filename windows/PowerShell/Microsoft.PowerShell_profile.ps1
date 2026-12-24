@@ -13,8 +13,15 @@ function dot {
     try { dotter @args } finally { Pop-Location }
 }
 
-# Simple prompt showing the current path
-function prompt { "PS $($executionContext.SessionState.Path.CurrentLocation)> " }
+# Prompt. starship when installed (winget: Starship.Starship), the plain path
+# prompt otherwise — the same fallback the shells on Linux/macOS have, so a box
+# where it is missing is still usable. Config comes from ~/.config/starship.toml,
+# which dotter deploys from shared/ on all three OSes.
+if (Get-Command starship -ErrorAction SilentlyContinue) {
+    Invoke-Expression (&starship init powershell)
+} else {
+    function prompt { "PS $($executionContext.SessionState.Path.CurrentLocation)> " }
+}
 
 # Better history search if PSReadLine is available
 if (Get-Module -ListAvailable -Name PSReadLine) {

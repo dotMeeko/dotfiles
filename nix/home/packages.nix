@@ -28,6 +28,25 @@
     # The Brewfile and windows/packages.ps1 both carry fzf as part of the shared
     # CLI set; this was the one OS missing it.
     pkgs.fzf
+
+    # Shell: zsh itself comes from programs.zsh in modules/base.nix (it has to,
+    # to land in /etc/shells); these are the pieces ~/.zshrc looks for. They are
+    # plain data — scripts under share/ — so Nix only installs them and
+    # shared/zshrc decides whether and in what order to source them.
+    #
+    # starship: the prompt, shared with bash here and with PowerShell on Windows
+    # through one ~/.config/starship.toml.
+    pkgs.starship
+    # Inline grey completion from history (the headline fish feature).
+    pkgs.zsh-autosuggestions
+    # Red/green command-line coloring as you type. shared/zshrc sources it last,
+    # which upstream requires.
+    pkgs.zsh-syntax-highlighting
+    # fzf picker instead of zsh's completion menu. Uses the fzf above.
+    pkgs.zsh-fzf-tab
+    # Extra completions for tools that ship none. Adds to fpath only, hence the
+    # compinit ordering in shared/zshrc and enableGlobalCompInit = false.
+    pkgs.zsh-completions
     # <leader>gg opens this.
     pkgs.lazygit
     # GitHub CLI — PRs/issues/releases from the terminal, and the auth it stores

@@ -1,5 +1,10 @@
 # ~/.bashrc — managed by dotter. Portable, works without Nix (any distro).
 # Keep minimal and cross-distro; machine/OS-specific bits go in templates later.
+#
+# Not the login shell anymore (that is zsh, see shared/zshrc), but kept as the
+# fallback that exists everywhere — rescue shells, containers, any box where zsh
+# is not installed. The shared half lives in ~/.config/shellrc so the two shells
+# cannot drift apart.
 
 # History
 HISTCONTROL=ignoreboth
@@ -7,28 +12,20 @@ HISTSIZE=10000
 HISTFILESIZE=20000
 shopt -s histappend
 
-# Aliases
-alias ll='ls -alh'
-alias la='ls -A'
-alias gs='git status'
-# dotter reads .dotter/global.toml relative to the working directory, so it has
-# to run from the repo root — that is what the subshell is for.
-alias dot='(cd ~/.dotfiles && dotter)'
-
-# Editor. Guarded on the binary existing so this file stays usable on a machine
-# where Neovim is not installed — the config in ~/.config/nvim is portable, the
-# binary is not something .bashrc can assume.
-if command -v nvim >/dev/null 2>&1; then
-  export EDITOR=nvim
-  export VISUAL=nvim
-fi
-
-# ~/.local/bin on PATH — user-installed tools; linux/bin scripts deploy there too.
-case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+# Aliases, EDITOR and PATH — shared with zsh.
+[ -f "$HOME/.config/shellrc" ] && . "$HOME/.config/shellrc"
 
 # Machine-local additions that have no place in a public repo (private paths,
 # per-box workarounds). Not managed by dotter; absent on most machines.
 [ -f "$HOME/.bashrc.local" ] && . "$HOME/.bashrc.local"
 
-# Simple prompt
-PS1='\u@\h:\w\$ '
+# Prompt. starship when present, the old hand-rolled PS1 otherwise — the point
+# of the fallback is that a rescue bash on a machine without starship still gets
+# a usable prompt instead of the bare `bash-5.3$`.
+# Last, per starship's install docs: its init defines PROMPT_COMMAND and must not
+# be overwritten by anything below.
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init bash)"
+else
+  PS1='\u@\h:\w\$ '
+fi

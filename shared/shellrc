@@ -1,0 +1,29 @@
+# ~/.config/shellrc — sourced by BOTH bashrc and zshrc, managed by dotter.
+#
+# Exists because this repo now ships two interactive shells: zsh is the login
+# shell, bash stays as the fallback that is guaranteed to exist on every box.
+# Everything that is not shell-specific lives here so it is written once and
+# cannot drift between the two.
+#
+# Constraint: only syntax bash AND zsh both accept. No arrays, no [[ ]], no
+# `local` outside functions, no bashisms. Anything shell-specific belongs in
+# bashrc or zshrc, not here.
+
+# Aliases
+alias ll='ls -alh'
+alias la='ls -A'
+alias gs='git status'
+# dotter reads .dotter/global.toml relative to the working directory, so it has
+# to run from the repo root — that is what the subshell is for.
+alias dot='(cd ~/.dotfiles && dotter)'
+
+# Editor. Guarded on the binary existing so this file stays usable on a machine
+# where Neovim is not installed — the config in ~/.config/nvim is portable, the
+# binary is not something a shellrc can assume.
+if command -v nvim >/dev/null 2>&1; then
+  export EDITOR=nvim
+  export VISUAL=nvim
+fi
+
+# ~/.local/bin on PATH — user-installed tools; linux/bin scripts deploy there too.
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac

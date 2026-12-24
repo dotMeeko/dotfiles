@@ -12,6 +12,19 @@ brew "fzf"
 brew "fd"
 brew "jq"
 
+# Shell. zsh is already macOS's default login shell, so nothing switches it here;
+# these are the pieces shared/zshrc looks for under $(brew --prefix)/share, which
+# its share-root search covers for both Apple silicon (/opt/homebrew) and Intel
+# (/usr/local).
+brew "starship"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+brew "zsh-completions"
+# NOT here: fzf-tab. The NixOS set has it as pkgs.zsh-fzf-tab; whether Homebrew
+# carries an equivalent formula was not verified, so rather than guess an id that
+# breaks `brew bundle`, Tab stays stock zsh on macOS. Check `brew info
+# zsh-fzf-tab` on a Mac and add it here if it exists.
+
 # Apps
 cask "firefox"
 cask "ghostty"

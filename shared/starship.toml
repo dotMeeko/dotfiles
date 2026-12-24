@@ -1,0 +1,58 @@
+# ~/.config/starship.toml — managed by dotter.
+#
+# One prompt for every shell on every OS: zsh and bash on Linux/macOS, the
+# PowerShell profile on Windows all run `starship init` and read THIS file. That
+# is the whole reason starship is here instead of powerlevel10k, which is zsh-only
+# and in maintenance mode upstream (no new features, last tag v1.20.0).
+#
+# Deliberately a diff against starship's defaults, not a rewritten `format`: the
+# defaults already show language versions, cloud contexts and git state, and a
+# hand-written format string silently loses every module added upstream later.
+#
+# Glyphs come from nerd-fonts.symbols-only (nix/modules/desktop-niri.nix), which
+# is a symbols-only font picked up as a fontconfig fallback — the terminal keeps
+# its own text font and only the icons come from there.
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Blank line between prompts. Costs one row, makes scrollback scannable.
+add_newline = true
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'
+# zsh only (also cmd/fish) — shown in vi normal mode. bindkey -e means this
+# should never appear; it is here so the prompt is not misleading if it does.
+vimcmd_symbol = '[❮](bold green)'
+
+[directory]
+# 4 instead of the default 3: most work here is 3-4 levels under a repo root.
+truncation_length = 4
+truncation_symbol = '…/'
+style = 'bold cyan'
+
+[git_branch]
+symbol = ' '
+
+[cmd_duration]
+# Only report what is worth noticing. The default is 2s already; stated because
+# this is the one number here that gets tuned per machine.
+min_time = 2000
+format = 'took [$duration]($style) '
+style = 'bold yellow'
+
+[hostname]
+# Default is ssh_only = true, which is what we want: the hostname matters when
+# the shell is on another box and is noise otherwise.
+ssh_symbol = ' '
+
+[nix_shell]
+# `nix shell` / `nix develop` do not set IN_NIX_SHELL, which is all this module
+# looks at by default — without the heuristic the prompt quietly claims a normal
+# shell while inside one. The heuristic instead looks for /nix/store paths
+# directly in PATH (verified by bisecting the environment). That does NOT
+# false-positive on plain NixOS: a normal login PATH holds the symlink farms
+# (/run/current-system/sw/bin, /etc/profiles/per-user/...), and only a nix shell
+# puts raw store directories there.
+heuristic = true
+symbol = ' '

@@ -13,7 +13,10 @@ on every OS — configs stay plain and portable (no Nix needed to edit them).
 .dotter/local.toml    this machine's packages + variables (gitignored)
 .dotter/local.toml.example   copy it to local.toml on a new machine
 shared/               dotfiles for every OS
-  bashrc              ~/.bashrc
+  zshrc               ~/.zshrc — the login shell (zsh + plugins + starship)
+  bashrc              ~/.bashrc — fallback shell, same prompt
+  shellrc             ~/.config/shellrc — the half both rc files source
+  starship.toml       ~/.config/starship.toml — one prompt, all three OSes
   gitconfig           ~/.gitconfig (template; Windows bits gated on a variable)
   nvim/              Neovim — LazyVim (whole dir -> ~/.config/nvim; lazy-lock.json pinned)
 linux/                Linux-only dotfiles
@@ -88,6 +91,19 @@ the pinned inputs; the rebuild picks them up.
 
 ## Notes
 
+- **The shell is zsh with starship, and both are set up portably.** zsh is the
+  login shell (`programs.zsh` in `modules/base.nix` — the one system-level
+  `programs.*` here, needed to get zsh into `/etc/shells`); bash stays as the
+  fallback and gets the same prompt. `shared/zshrc` finds its plugins by
+  searching `share/` roots (nix profile, `/usr/share`, Homebrew) instead of
+  hardcoding store paths, so the file works on a plain distro too. starship was
+  picked over powerlevel10k because one `starship.toml` serves zsh, bash and the
+  Windows PowerShell profile, and because p10k is in maintenance mode upstream.
+- **`environment.pathsToLink` carries three extra `share/` entries** for that to
+  work. `/etc/profiles/per-user/$USER` links only the subtrees NixOS lists, and
+  the default list covers `/share/zsh` but not `/share/zsh-syntax-highlighting`
+  or `/share/fzf-tab` — without the entries those two plugins are installed but
+  unreachable, and zsh starts fine while quietly missing half its features.
 - Disk layout: **Btrfs** (subvolumes `@` `@home` `@nix` `@snapshots` `@log`),
   optionally wrapped in **LUKS** — the installer asks; encryption costs a separate
   disk password at every boot.

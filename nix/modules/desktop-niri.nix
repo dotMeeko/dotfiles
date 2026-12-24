@@ -219,4 +219,11 @@ in
 
   # Terminal only — DMS provides the bar, launcher, notifications, etc.
   environment.systemPackages = with pkgs; [ ghostty ];
+
+  # Nerd Font glyphs for the starship prompt (git branch, nix shell, language
+  # icons). symbols-only on purpose: it carries the icon ranges and NOTHING else,
+  # so fontconfig uses it purely as a fallback and the terminal keeps its own
+  # text font. Patched full fonts (nerd-fonts.jetbrains-mono and friends) would
+  # also work but replace the typeface, which is not what is wanted here.
+  fonts.packages = [ pkgs.nerd-fonts.symbols-only ];
 }
